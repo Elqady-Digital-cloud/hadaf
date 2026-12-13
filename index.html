@@ -767,6 +767,7 @@ async function matchView(id) {
     return;
   }
   const g = d.game;
+  document.title = (g.homeCompetitor ? g.homeCompetitor.name + ' × ' + g.awayCompetitor.name : 'مباراة') + ' · هدف';
   const compMeta = (d.competitions || [])[0] || {};
   const color = compMeta.color || '#2ee08a';
   const liveNow = () => isLive(normGame(g));
@@ -851,6 +852,7 @@ async function leagueView(id) {
   }
   const s = (sd.standings || [])[0] || {};
   const title = s.displayName || name || 'الدوري';
+  document.title = title + ' · الترتيب · هدف';
   const fixtures = day ? day.games.filter(g => String(g.compId) === String(id)) : [];
 
   view.innerHTML = '<div class="backbar"><a class="bk" href="#/leagues">' + I.back + ' الدوريات</a></div>' +
@@ -872,6 +874,7 @@ async function leagueView(id) {
 /* ---------- directory ---------- */
 function leaguesView() {
   clearTimers(); nav('table');
+  document.title = 'الدوريات والترتيب · هدف';
   view.innerHTML = '<div class="backbar"><span style="font-weight:800;font-size:16px;color:var(--tx)">الدوريات والترتيب</span></div>' +
     LEAGUES.map(g => '<div class="country"><div class="ch">' + esc(g.c) + '</div>' +
       g.items.map(([id, n]) => '<a class="crow" href="#/league/' + id + '"><span class="nm">' + esc(n) + '</span><span class="go">‹</span></a>').join('') + '</div>').join('');
@@ -885,11 +888,12 @@ function nav(k) {
 function route() {
   const p = location.hash.replace(/^#/, '').split('/').filter(Boolean);
   window.scrollTo(0, 0);
+  document.title = 'هدف · نتائج كرة القدم مباشرة';
   if (p[0] === 'league' && p[1]) leagueView(p[1]);
   else if (p[0] === 'match' && p[1]) matchView(p[1]);
   else if (p[0] === 'leagues') leaguesView();
   else if (p[0] === 'live') { state.date = dayStart(new Date()); state.liveOnly = true; home(); }
-  else home();
+  else { state.liveOnly = false; home(); }
 }
 
 window.addEventListener('hashchange', route);
