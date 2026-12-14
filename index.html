@@ -287,6 +287,44 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .chead .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:359px){.dchip{min-width:56px;padding:6px 9px}.mrow{grid-template-columns:1fr 54px}}
 
+
+/* Hadaf upgrade layer */
+:root{--accent:#35e69a;--accent-d:#159b66}
+.app{max-width:980px}
+.topbar{height:62px;padding-inline:18px}
+.brand{font-size:22px}
+.tabbar{max-width:980px;padding-inline:12px}
+.tabbar a{font-size:11px;min-height:48px;justify-content:center}
+.section,.card,.tblwrap,.country{box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.fav-head{display:flex;align-items:center;gap:10px;margin:14px;padding:16px;border:1px solid var(--line2);border-radius:17px;background:linear-gradient(130deg,#142b25,#101b25)}
+.fav-head .ficon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(53,230,154,.13);color:var(--accent);font-size:22px}
+.fav-head .fcopy{flex:1}.fav-head strong{display:block;font-size:15px}.fav-head small{color:var(--tx3);font-size:11px}
+.fav-toggle{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;color:var(--accent);font-size:11px;font-weight:800;white-space:nowrap}
+.fav-toggle.active{background:rgba(53,230,154,.13);border-color:rgba(53,230,154,.4)}
+.fav-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.fav-actions button,.tool-btn{border:1px solid var(--line);background:var(--card);padding:9px 12px;border-radius:11px;font-size:12px;color:var(--tx2)}
+.fav-actions button.primary{color:var(--accent);border-color:rgba(53,230,154,.35)}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 14px 14px}
+.tool-tile{display:flex;align-items:center;gap:10px;padding:13px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:right}
+.tool-tile .ti{font-size:20px}.tool-tile b{display:block;font-size:12px}.tool-tile small{display:block;color:var(--tx3);font-size:10px}
+.note{margin:12px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--tx3);font-size:11px;line-height:1.8}
+@media(min-width:720px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-bottom:8px}}
+
+
+/* Hadaf feature hub */
+.feature-hero{background:linear-gradient(120deg,#102a22,#101c29 65%,#182337);border:1px solid #234b3c;border-radius:20px;padding:22px;margin:14px 0 18px;position:relative;overflow:hidden}
+.feature-hero:after{content:'⚽';position:absolute;left:18px;top:8px;font-size:76px;opacity:.10}
+.feature-hero h2{font-size:23px;margin:0 0 8px}.feature-hero p{color:var(--tx2);margin:0;max-width:680px;line-height:1.8}
+.feature-section{margin:20px 0}.feature-section h3{font-size:17px;margin:0 0 12px}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.feature-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;min-height:135px;display:flex;flex-direction:column;gap:8px}
+.feature-card .f-icon{font-size:24px}.feature-card b{font-size:14px}.feature-card p{font-size:12px;color:var(--tx2);line-height:1.7;margin:0;flex:1}
+.feature-state{font-size:10px;color:#a8b8c9;background:#1a2734;border-radius:20px;padding:4px 8px;align-self:flex-start}.feature-state.ready{color:#55e6a0;background:#103425}.feature-state.data{color:#ffd37a;background:#382d17}
+.feature-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.feature-panel h3{margin:0 0 8px}.feature-panel p{color:var(--tx2);font-size:13px;line-height:1.8}
+.feature-actions{display:flex;gap:8px;flex-wrap:wrap}.feature-actions button,.feature-btn{border:1px solid var(--line2);background:#142333;color:var(--tx);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}.feature-actions button.primary{background:#14784b;border-color:#14784b;color:white}
+.feature-input{width:100%;background:#09121c;color:var(--tx);border:1px solid var(--line2);border-radius:10px;padding:12px;font:inherit;margin:7px 0}
+.feature-answer{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;cursor:pointer;background:#101b27}.feature-answer.selected{border-color:var(--accent);background:#102b21}.feature-muted{font-size:11px;color:var(--tx3)}
+@media(max-width:520px){.feature-hero{padding:18px}.feature-hero h2{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -301,10 +339,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
       <span>ه<b>دف</b></span>
     </a>
     <div class="top-spacer"></div>
+    <a class="icon-btn" href="#/tools" aria-label="أدوات هدف" title="اكتشف هدف">☷</a>
     <div id="toplive"></div>
   </header>
   <main id="view"></main>
-  <footer class="foot">هدف · نتائج كرة القدم مباشرة · البيانات من 365scores</footer>
+  <footer class="foot">هدف · منصة متابعة كرة القدم</footer>
 </div>
 
 <nav class="tabbar">
@@ -319,6 +358,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
   <a href="#/live" data-k="live">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/></svg>
     <span>مباشر</span>
+  </a>
+  <a href="#/favorites" data-k="favorites">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0112 6.1a4.7 4.7 0 018.8 2.6z"/></svg>
+    <span>المفضلة</span>
+  </a>
+  <a href="#/more" data-k="more">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+    <span>المزيد</span>
   </a>
 </nav>
 
@@ -781,6 +828,7 @@ async function matchView(id) {
     view.innerHTML =
       '<div class="backbar"><a class="bk" href="#/league/' + g.competitionId + '">' + I.back + ' ' + esc(LEAGUE_NAME[g.competitionId] || (g.competitionDisplayName || 'الدوري')) + '</a></div>' +
       heroHtml(normGame(g), color) +
+      '<div class="fav-actions"><button class="primary" id="saveMatch">'+(getFavs().matches.includes(String(id))?'★ إزالة من المحفوظة':'☆ احفظ المباراة')+'</button><button id="shareMatch">مشاركة المباراة</button></div>' +
       '<div class="tabs"><button class="tab on" data-t="ev">الأحداث</button><button class="tab" data-t="st">الإحصائيات</button></div>' +
       '<div id="mtab">' + eventsHtml(g) + '</div>';
     view.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
@@ -790,6 +838,8 @@ async function matchView(id) {
   }
 
   paintMatch();
+  const saveBtn=$('#saveMatch'); if(saveBtn) saveBtn.onclick=()=>{const f=getFavs(),v=String(id);f.matches=f.matches.includes(v)?f.matches.filter(x=>x!==v):f.matches.concat(v);saveFavs(f);saveBtn.textContent=f.matches.includes(v)?'★ إزالة من المحفوظة':'☆ احفظ المباراة'};
+  const shareBtn=$('#shareMatch'); if(shareBtn) shareBtn.onclick=async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:'مباراة على هدف',text:(g.homeCompetitor?.name||'')+' ضد '+(g.awayCompetitor?.name||''),url:u});else{await navigator.clipboard.writeText(u);alert('تم نسخ رابط المباراة')}}catch(e){}};
 
   if (g.hasStats) {
     api('game/stats', { games: id }, { key: 'stats:' + id, maxAge: 30000 }).then(s => { st = s; }).catch(() => { });
@@ -882,8 +932,103 @@ function leaguesView() {
   document.title = 'الدوريات والترتيب · هدف';
   view.innerHTML = '<div class="backbar"><span style="font-weight:800;font-size:16px;color:var(--tx)">الدوريات والترتيب</span></div>' +
     LEAGUES.map(g => '<div class="country"><div class="ch">' + esc(g.c) + '</div>' +
-      g.items.map(([id, n]) => '<a class="crow" href="#/league/' + id + '"><span class="nm">' + esc(n) + '</span><span class="go">‹</span></a>').join('') + '</div>').join('');
+      g.items.map(([id, n]) => '<div class="crow"><a class="nm" href="#/league/' + id + '">' + esc(n) + '</a><button class="fav-toggle ' + (getFavs().leagues.includes(String(id))?'active':'') + '" data-leaguefav="' + id + '">' + (getFavs().leagues.includes(String(id))?'★ محفوظ':'☆ أضف للمفضلة') + '</button></div>').join('') + '</div>').join('');
+  view.querySelectorAll('[data-leaguefav]').forEach(b=>b.onclick=()=>{const on=toggleLeagueFav(b.dataset.leaguefav);b.classList.toggle('active',on);b.textContent=on?'★ محفوظ':'☆ أضف للمفضلة'});
 }
+
+
+/* ---------- favorites & personal tools ---------- */
+const FKEY='hadaf:favorites:v1';
+function getFavs(){try{return JSON.parse(localStorage.getItem(FKEY)||'{"leagues":[],"matches":[]}')}catch(e){return {leagues:[],matches:[]}}}
+function saveFavs(x){try{localStorage.setItem(FKEY,JSON.stringify(x))}catch(e){}}
+function toggleLeagueFav(id){const f=getFavs(),n=String(id);f.leagues=f.leagues.includes(n)?f.leagues.filter(x=>x!==n):f.leagues.concat(n);saveFavs(f);return f.leagues.includes(n)}
+function favoritesView(){clearTimers();nav('favorites');document.title='المفضلة · هدف';const f=getFavs();
+ const leagues=f.leagues.map(id=>{const name=LEAGUE_NAME[id]||('بطولة '+id);return '<div class="crow"><a class="nm" href="#/league/'+id+'">'+esc(name)+'</a><button class="fav-toggle active" data-unfav="'+id+'">★ إزالة</button></div>'}).join('');
+ const matches=f.matches.map(id=>'<div class="crow"><a class="nm" href="#/match/'+encodeURIComponent(id)+'">مباراة محفوظة #'+esc(id)+'</a><button class="fav-toggle active" data-unmatch="'+esc(id)+'">★ إزالة</button></div>').join('');
+ view.innerHTML='<div class="fav-head"><div class="ficon">♥</div><div class="fcopy"><strong>مساحتك الكروية</strong><small>بطولاتك ومبارياتك المفضلة في مكان واحد</small></div></div><div class="section"><div class="chead"><span class="bar"></span><span class="cn">البطولات المفضلة</span><span class="cnt">'+f.leagues.length+'</span></div>'+(leagues||emptyBox('لسه مفيش بطولات مضافة للمفضلة. افتح صفحة الدوريات واضغط إضافة للمفضلة.'))+'</div><div class="section"><div class="chead"><span class="bar"></span><span class="cn">المباريات المحفوظة</span><span class="cnt">'+f.matches.length+'</span></div>'+(matches||emptyBox('احفظ المباريات المهمة علشان ترجع لها بسهولة.'))+'</div><div class="fav-actions"><button class="primary" id="favNotify">تفعيل إشعارات المتصفح</button><button id="favExport">تصدير المفضلة</button><button id="favClear">مسح المفضلة</button></div><div class="note">المفضلة محفوظة على نفس الجهاز والمتصفح. الإشعارات تحتاج إذن المتصفح، وتعمل عندما تكون الصفحة مفتوحة؛ لا نعد بإشعارات خلفية حالياً.</div>';
+ view.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=()=>{toggleLeagueFav(b.dataset.unfav);favoritesView()});
+ view.querySelectorAll('[data-unmatch]').forEach(b=>b.onclick=()=>{const x=getFavs();x.matches=x.matches.filter(v=>v!==b.dataset.unmatch);saveFavs(x);favoritesView()});
+ $('#favNotify').onclick=async()=>{if(!('Notification'in window)){alert('المتصفح لا يدعم الإشعارات');return}try{const p=await Notification.requestPermission();alert(p==='granted'?'تم السماح بإشعارات المتصفح':'لم يتم السماح بالإشعارات')}catch(e){alert('تعذر طلب الإذن')}};
+ $('#favExport').onclick=()=>{const blob=new Blob([JSON.stringify(getFavs(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hadaf-favorites.json';a.click();URL.revokeObjectURL(url)};
+ $('#favClear').onclick=()=>{if(confirm('تمسح كل البطولات والمباريات المحفوظة؟')){saveFavs({leagues:[],matches:[]});favoritesView()}};
+}
+function toolsView(){clearTimers();nav('');document.title='أدوات هدف · هدف';view.innerHTML='<div class="backbar"><strong>اكتشف هدف</strong></div><div class="fav-head"><div class="ficon">⚽</div><div class="fcopy"><strong>كل تفاصيل اللعبة</strong><small>مركزك لمتابعة كرة القدم</small></div></div><div class="tools-grid"><a class="tool-tile" href="#/"><span class="ti">📅</span><span><b>جدول المباريات</b><small>اليوم والأيام القادمة</small></span></a><a class="tool-tile" href="#/live"><span class="ti">🔴</span><span><b>المباريات المباشرة</b><small>تابع اللقاءات الآن</small></span></a><a class="tool-tile" href="#/leagues"><span class="ti">🏆</span><span><b>كل البطولات</b><small>الجداول والترتيب</small></span></a><a class="tool-tile" href="#/favorites"><span class="ti">♥</span><span><b>المفضلة</b><small>فرقك وبطولاتك</small></span></a><button class="tool-tile" id="shareHadaf"><span class="ti">↗️</span><span><b>شارك هدف</b><small>ابعته لأصحابك</small></span></button><button class="tool-tile" id="installHelp"><span class="ti">📲</span><span><b>أضف للشاشة الرئيسية</b><small>استخدمه كتطبيق</small></span></button></div><div class="note">مركز المباراة يعرض الأحداث والإحصائيات عندما يوفرها مزود البيانات. بعض المزايا المتقدمة مثل خرائط التحركات وxG تحتاج اشتراك بيانات رياضية متخصص.</div>';
+ $('#shareHadaf').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'هدف',text:'تابع كرة القدم مع هدف',url:location.href});else{await navigator.clipboard.writeText(location.href);alert('تم نسخ الرابط')}}catch(e){}};
+ $('#installHelp').onclick=()=>alert('من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» إذا ظهرت.');
+}
+
+/* ---------- Hadaf expanded feature hub ---------- */
+const HADAf_FEATURES = [
+ ['🧠','Hadaf AI','مساعد كروي يشرح الأرقام ويحلل أداء الفرق واللاعبين.','data'],
+ ['📊','مركز الإحصائيات','xG، التسديدات، التمريرات، الالتحامات ومؤشرات الأداء.','data'],
+ ['🧩','مقارنة الفرق واللاعبين','قارن المواسم والنتائج والأرقام جنباً إلى جنب.','data'],
+ ['📰','الأخبار والتحليلات','أخبار الأندية والمنتخبات والتقارير والتحليلات التحريرية.','data'],
+ ['🔄','سوق الانتقالات','الصفقات الرسمية والشائعات ومصادر كل خبر.','data'],
+ ['👥','ملفات اللاعبين والأندية','التشكيلات، العقود، المسيرة، الإصابات وسجل المشاركات.','data'],
+ ['🏆','Fantasy Hadaf','كوّن فريقك واجمع النقاط حسب أداء اللاعبين الحقيقي.','data'],
+ ['🎯','توقعات الجماهير','توقع النتيجة والهداف الأول وشارك في تحديات الأصدقاء.','ready'],
+ ['🧠','اختبر معلوماتك','اختبارات كروية قصيرة ونقاط إنجاز محلية.','ready'],
+ ['🔔','تنبيهات مخصصة','إعداد تفضيلات التنبيه لكل فريق ومباراة ونوع حدث.','data'],
+ ['📅','الأجندة الرياضية','تقويم المباريات حسب اليوم والبطولة والمنطقة الزمنية.','data'],
+ ['📚','موسوعة وأرشيف','الأرقام القياسية والبطولات والمواسم والنتائج التاريخية.','data'],
+ ['🌍','رياضات أخرى','كرة السلة والتنس واليد والطائرة والفورمولا 1 والرياضات الإلكترونية.','data'],
+ ['🎙️','محتوى صوتي ومرئي','بودكاست وملخصات وروابط فيديو من ناشرين مرخصين.','data'],
+ ['💬','مجتمع المشجعين','نقاشات واستطلاعات ومجموعات للأصدقاء ومشجعي الأندية.','data'],
+ ['📡','Hadaf Radar','متابعة مرئية للهجمات والضغط ومواقع اللعب عند توفر البيانات.','data']
+];
+const HADAf_QUIZ = [
+ {q:'كم لاعباً يبدأ به الفريق مباراة كرة القدم داخل الملعب؟',a:['9 لاعبين','10 لاعبين','11 لاعباً','12 لاعباً'],c:2,why:'الفريق يبدأ المباراة بأحد عشر لاعباً، بمن فيهم حارس المرمى.'},
+ {q:'ما المدة الأصلية للمباراة دون الوقت بدل الضائع؟',a:['80 دقيقة','90 دقيقة','100 دقيقة','120 دقيقة'],c:1,why:'الشوطان، مدة كل منهما 45 دقيقة.'},
+ {q:'ما اسم البطولة القارية الأهم للأندية الأوروبية؟',a:['كأس العالم','كوبا أمريكا','دوري أبطال أوروبا','دوري الأمم'],c:2,why:'دوري أبطال أوروبا هي بطولة الأندية القارية الأبرز في أوروبا.'}
+];
+function featureCard(f){const state=f[3]==='ready'?'<span class="feature-state ready">متاحة داخل النسخة</span>':'<span class="feature-state data">تحتاج تطويراً ومصدر بيانات</span>';return `<article class="feature-card"><span class="f-icon">${f[0]}</span><b>${f[1]}</b><p>${f[2]}</p>${state}</article>`}
+function moreView(){
+ nav('more');
+ $('#view').innerHTML=`<div class="feature-hero"><h2>كل عالم الكرة في مكان واحد ⚽</h2><p>اكتشف أدوات هدف ومراكزه الجديدة. المزايا التفاعلية المحلية تعمل الآن، أما المزايا التي تحتاج بيانات احترافية فموضحة بوضوح حتى لا نعرض أرقاماً أو أخباراً غير موثقة.</p></div>
+ <section class="feature-section"><h3>مميزات هدف</h3><div class="feature-grid">${HADAf_FEATURES.map(featureCard).join('')}</div></section>
+ <section class="feature-panel"><h3>🎯 توقع نتيجة مباراة</h3><p>سجّل توقعك على هذا الجهاز. هذه مشاركة شخصية محلية وليست تصويتاً عاماً أو توقعاً مبنياً على نموذج احتمالي.</p><div class="feature-grid"><div><label>الفريق الأول</label><input class="feature-input" id="predHome" placeholder="مثال: الأهلي"></div><div><label>الفريق الثاني</label><input class="feature-input" id="predAway" placeholder="مثال: الزمالك"></div></div><div class="feature-actions" id="predChoices"><button data-pred="1">فوز الفريق الأول</button><button data-pred="X">تعادل</button><button data-pred="2">فوز الفريق الثاني</button></div><p id="predStatus" class="feature-muted">لم يتم حفظ توقع بعد.</p></section>
+ <section class="feature-panel"><h3>🧠 اختبر معلوماتك الكروية</h3><div id="quizArea"></div></section>
+ <section class="feature-panel"><h3>⚖️ قارن فريقين بنفسك</h3><p>أدخل أرقاماً من مصدر تختاره؛ هدف لا يخترع إحصائيات ولا يجلب بيانات الفرق من تلقاء نفسه هنا.</p><div class="feature-grid"><div><label>اسم الفريق الأول</label><input class="feature-input" id="cmpNameA" placeholder="الفريق الأول"></div><div><label>اسم الفريق الثاني</label><input class="feature-input" id="cmpNameB" placeholder="الفريق الثاني"></div><div><label>أهداف مسجلة — الأول</label><input class="feature-input" id="cmpGoalsA" type="number" min="0" value="0"></div><div><label>أهداف مسجلة — الثاني</label><input class="feature-input" id="cmpGoalsB" type="number" min="0" value="0"></div><div><label>مباريات فاز بها — الأول</label><input class="feature-input" id="cmpWinsA" type="number" min="0" value="0"></div><div><label>مباريات فاز بها — الثاني</label><input class="feature-input" id="cmpWinsB" type="number" min="0" value="0"></div></div><div class="feature-actions"><button class="primary" id="compareTeams">قارن الفريقين</button></div><div id="compareResult" class="feature-muted" aria-live="polite"></div></section>
+ <section class="feature-panel"><h3>🧮 حاسبة ترتيب الدوري</h3><p>احسب النقاط من عدد مرات الفوز والتعادل. النظام الافتراضي 3 نقاط للفوز ونقطة للتعادل.</p><div class="feature-grid"><div><label>اسم الفريق</label><input class="feature-input" id="tableTeam" placeholder="اسم الفريق"></div><div><label>عدد مرات الفوز</label><input class="feature-input" id="tableWins" type="number" min="0" value="0"></div><div><label>عدد مرات التعادل</label><input class="feature-input" id="tableDraws" type="number" min="0" value="0"></div><div><label>عدد مرات الخسارة</label><input class="feature-input" id="tableLosses" type="number" min="0" value="0"></div></div><div class="feature-actions"><button class="primary" id="calcPoints">احسب النقاط</button></div><div id="pointsResult" class="feature-muted" aria-live="polite"></div></section>
+ <section class="feature-panel"><h3>🔔 تفضيلات التنبيهات</h3><p>احفظ اختياراتك محلياً الآن. الإشعارات الفعلية في الخلفية تحتاج خادم Push وتطبيق/إعدادات متوافقة.</p><div class="feature-grid">${[['goals','الأهداف'],['cards','البطاقات الحمراء'],['lineups','التشكيلات'],['kickoff','بداية المباراة'],['final','النتيجة النهائية'],['transfers','أخبار الانتقالات']].map(x=>`<label class="feature-answer"><input type="checkbox" data-alert="${x[0]}"> ${x[1]}</label>`).join('')}</div><p id="alertStatus" class="feature-muted"></p></section>
+ <section class="feature-panel"><h3>📡 الشفافية وجودة البيانات</h3><p>المباريات والنتائج الحالية ما زالت تعتمد على نقطة بيانات خارجية موجودة في النسخة الأصلية. لا يوجد حالياً تكامل إنتاجي موثق أو ترخيص مؤكد لاستخدامها تجارياً. قبل الإطلاق يجب اختيار مزود رسمي، وتأكيد تغطية الدوري المصري والبطولات المطلوبة، وسرعة التحديث، وحقوق عرض الشعارات والصور والأخبار.</p><p class="feature-muted">لا تعرض هذه النسخة xG أو خرائط حرارة أو إصابات أو انتقالات أو أخباراً على أنها بيانات حية قبل ربط مصدر موثوق.</p></section>`;
+ initPrediction(); initQuiz(); initAlerts(); initComparison(); initPointsCalculator();
+}
+function initPrediction(){
+ const choices=$('#predChoices'); if(!choices)return;
+ choices.querySelectorAll('[data-pred]').forEach(b=>b.onclick=()=>{
+  const h=$('#predHome').value.trim(),a=$('#predAway').value.trim();
+  if(!h||!a){$('#predStatus').textContent='اكتب اسم الفريقين أولاً.';return;}
+  const v={home:h,away:a,pick:b.dataset.pred,at:new Date().toISOString()};
+  try{localStorage.setItem('hadaf:prediction:last',JSON.stringify(v));$('#predStatus').textContent=`تم حفظ توقعك محلياً: ${h} ضد ${a} — ${b.textContent}.`;}catch(e){$('#predStatus').textContent='تعذر الحفظ على هذا الجهاز.';}
+  choices.querySelectorAll('button').forEach(x=>x.classList.toggle('primary',x===b));
+ });
+ try{const old=JSON.parse(localStorage.getItem('hadaf:prediction:last')||'null');if(old){$('#predHome').value=old.home;$('#predAway').value=old.away;$('#predStatus').textContent=`آخر توقع محفوظ: ${old.home} ضد ${old.away}.`;}}catch(e){}
+}
+function initQuiz(){let i=0,score=0,answered=false;const root=$('#quizArea');if(!root)return;function draw(){if(i>=HADAf_QUIZ.length){root.innerHTML=`<b>انتهى الاختبار! نتيجتك ${score} من ${HADAf_QUIZ.length}.</b><div class="feature-actions"><button id="quizAgain" class="primary">أعد الاختبار</button></div>`;$('#quizAgain').onclick=()=>{i=0;score=0;draw()};return;}const q=HADAf_QUIZ[i];answered=false;root.innerHTML=`<p>السؤال ${i+1} من ${HADAf_QUIZ.length}</p><b>${q.q}</b>${q.a.map((a,n)=>`<button class="feature-answer" data-ans="${n}" style="display:block;width:100%;text-align:right;color:var(--tx);font:inherit">${a}</button>`).join('')}<p id="quizFeedback" class="feature-muted"></p><button id="quizNext" class="feature-btn" disabled>التالي</button>`;root.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.ans===q.c;if(ok)score++;root.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(+x.dataset.ans===q.c)x.classList.add('selected')});$('#quizFeedback').textContent=(ok?'إجابة صحيحة! ':'ليست الإجابة الصحيحة. ')+q.why;$('#quizNext').disabled=false;});$('#quizNext').onclick=()=>{i++;draw()};}draw();}
+
+function initComparison(){
+ const btn=$('#compareTeams'); if(!btn)return;
+ btn.onclick=()=>{
+  const a=$('#cmpNameA').value.trim()||'الفريق الأول',b=$('#cmpNameB').value.trim()||'الفريق الثاني';
+  const ga=Number($('#cmpGoalsA').value),gb=Number($('#cmpGoalsB').value),wa=Number($('#cmpWinsA').value),wb=Number($('#cmpWinsB').value);
+  if([ga,gb,wa,wb].some(v=>!Number.isFinite(v)||v<0)){ $('#compareResult').textContent='أدخل أرقاماً صحيحة غير سالبة.';return; }
+  const lead=(x,y)=>x===y?'تعادل':x>y?a:b;
+  $('#compareResult').textContent=`${a} مقابل ${b}\nالأهداف المسجلة: ${ga} — ${gb}\nالانتصارات: ${wa} — ${wb}\nالأكثر تسجيلاً: ${lead(ga,gb)}\nالأكثر فوزاً: ${lead(wa,wb)}\nالمقارنة مبنية فقط على الأرقام التي أدخلتها.`;
+ };
+}
+function initPointsCalculator(){
+ const btn=$('#calcPoints'); if(!btn)return;
+ btn.onclick=()=>{
+  const name=$('#tableTeam').value.trim()||'الفريق';
+  const w=Number($('#tableWins').value),d=Number($('#tableDraws').value),l=Number($('#tableLosses').value);
+  if([w,d,l].some(v=>!Number.isInteger(v)||v<0)){ $('#pointsResult').textContent='أدخل أعداد مباريات صحيحة غير سالبة.';return; }
+  const played=w+d+l,points=w*3+d;
+  $('#pointsResult').textContent=`${name}\nلعب: ${played} مباراة · فاز: ${w} · تعادل: ${d} · خسر: ${l}\nإجمالي النقاط: ${points}`;
+ };
+}
+
+function initAlerts(){const saved=(()=>{try{return JSON.parse(localStorage.getItem('hadaf:alert-prefs')||'{}')}catch(e){return {}}})();document.querySelectorAll('[data-alert]').forEach(c=>{c.checked=!!saved[c.dataset.alert];c.onchange=()=>{const o={};document.querySelectorAll('[data-alert]').forEach(x=>o[x.dataset.alert]=x.checked);try{localStorage.setItem('hadaf:alert-prefs',JSON.stringify(o));$('#alertStatus').textContent='تم حفظ تفضيلاتك على هذا الجهاز.';}catch(e){$('#alertStatus').textContent='تعذر حفظ التفضيلات.';}}});}
 
 /* ---------- router ---------- */
 function nav(k) {
@@ -897,6 +1042,9 @@ function route() {
   if (p[0] === 'league' && p[1]) leagueView(p[1]);
   else if (p[0] === 'match' && p[1]) matchView(p[1]);
   else if (p[0] === 'leagues') leaguesView();
+  else if (p[0] === 'favorites') favoritesView();
+  else if (p[0] === 'tools') toolsView();
+  else if (p[0] === 'more') moreView();
   else if (p[0] === 'live') { state.date = dayStart(new Date()); state.liveOnly = true; home(); }
   else { state.liveOnly = false; home(); }
 }
